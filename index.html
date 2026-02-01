@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text To Speech</title>
+    <style>
+        #container {
+            position: absolute;
+            width: 26vw;
+            height: 36vh;
+            bottom: 28vh;
+            left: 38vw;
+            background-color: salmon;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: aliceblue;
+            
+
+        }
+        #textToSpeak{
+            height: 500px;
+            width: 300px;
+        }
+    </style>
+</head>
+
+<body style="background-color: purple">
+    <div id="container">
+        <h1>Text To Speech</h1>
+        <textarea name="" id="textToSpeak" placeholder="Enter text..."></textarea>
+        <button onclick="speakText()">Speak</button>
+    </div>
+
+
+    <script>
+        var speech = new SpeechSynthesisUtterance();
+
+        function speakText() {
+            var textToSpeak = document.getElementById("textToSpeak").value
+            if (textToSpeak.trim() !== "") {
+                speech.text = textToSpeak;
+                speech.rate = 1;
+                speech.volume = 10;
+                speech.pitch = 1;
+                window.speechSynthesis.speak(speech);
+            } else {
+                alert("Enter Some Text")
+            }
+
+        }
+    </script>
+</body>
+
+</html>
